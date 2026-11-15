@@ -25,10 +25,6 @@ const MARQUEE_SIZE = "text-[length:clamp(2rem,6vw,5rem)]";
 /** Milliseconds each role stays up before flipping to the next. */
 const ROLE_MS = 2600;
 
-/* Anton's only kerning pair in the name. Giving each letter its own box drops
-   kerning, so it is put back by hand (measured, in em). */
-const KERNING: Record<string, number> = { AV: -0.0215 };
-
 /* One word of the name, one popping letter at a time. `start` keeps the
    alternating tilt running across both words. Each letter sits in two boxes:
    the outer one pops in, the inner one does the hover bounce, so the two
@@ -38,7 +34,6 @@ function PopWord({ word, start }: { word: string; start: number }) {
     <>
       {[...word].map((char, charIndex) => {
         const index = start + charIndex;
-        const kern = KERNING[(char + (word[charIndex + 1] ?? "")).toUpperCase()];
         return (
           <Pop
             key={charIndex}
@@ -46,7 +41,6 @@ function PopWord({ word, start }: { word: string; start: number }) {
             as="span"
             className="inline-block"
             from={{ rotate: index % 2 ? 14 : -12 }}
-            style={kern ? { marginRight: `${kern}em` } : undefined}
           >
             <span className="hero-letter inline-block">{char}</span>
           </Pop>

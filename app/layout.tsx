@@ -1,15 +1,20 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Anton, Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
+import { Barlow_Condensed, Manrope, JetBrains_Mono } from "next/font/google";
 import Preloader from "@/components/preloader";
 import SmoothScroll from "@/components/ui/smooth-scroll";
 import { nav, site } from "@/lib/content";
 import "./globals.css";
 
-const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton", display: "swap" });
-const bricolage = Bricolage_Grotesque({
+const barlow = Barlow_Condensed({
+  weight: "700",
   subsets: ["latin"],
-  variable: "--font-bricolage",
+  variable: "--font-barlow",
+  display: "swap",
+});
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
   display: "swap",
 });
 const jetbrains = JetBrains_Mono({
@@ -41,12 +46,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FDFBE6",
+  themeColor: "#FFFFFF",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${anton.variable} ${bricolage.variable} ${jetbrains.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${barlow.variable} ${manrope.variable} ${jetbrains.variable}`}>
       <head>
         {/* Before first paint: skip the intro on repeat visits in this tab session. */}
         <script

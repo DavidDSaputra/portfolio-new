@@ -5,7 +5,7 @@
    Exposed both as Tailwind theme tokens (bg-butter, text-ink, font-display…)
    and as plain CSS variables (var(--color-butter)). */
 @theme {
-  --color-bg: #fdfbe6;
+  --color-bg: #ffffff;
   --color-ink: #133458;
   --color-ink-soft: #4a5e78;
   /* Soft tints of the four palette colours, used for tinted cards/surfaces. */
@@ -20,11 +20,11 @@
   --color-accent-ink: #8f5f0a;
   --color-sage: #838921;
   --color-sage-ink: #5a5f14;
-  --color-card: #fffef7;
-  --color-line: #ebe5c2;
+  --color-card: #ffffff;
+  --color-line: #e2e8f0;
 
-  --font-display: var(--font-anton), "Archivo Black", "Impact", sans-serif;
-  --font-sans: var(--font-bricolage), "Montserrat", system-ui, sans-serif;
+  --font-display: var(--font-barlow), "Arial Narrow", "Impact", sans-serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), "Space Mono", ui-monospace, monospace;
 
   --shadow-soft: 0 1px 2px rgb(19 52 88 / 0.05), 0 12px 32px -12px rgb(19 52 88 / 0.18);
@@ -82,7 +82,22 @@
     color: var(--color-ink);
     line-height: 1.6;
     overflow-x: clip;
+    isolation: isolate;
     -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    inset: -18%;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 42% 48% at 15% 20%, rgb(204 226 255 / 0.72), transparent 75%),
+      radial-gradient(ellipse 38% 45% at 83% 16%, rgb(229 216 255 / 0.62), transparent 76%),
+      radial-gradient(ellipse 42% 42% at 74% 82%, rgb(255 226 206 / 0.58), transparent 77%),
+      radial-gradient(ellipse 38% 42% at 18% 80%, rgb(216 239 239 / 0.6), transparent 76%);
+    filter: blur(22px);
+    animation: ambient-shader 24s ease-in-out infinite alternate;
   }
   ::selection {
     background: var(--color-accent);
@@ -142,7 +157,7 @@ html.lenis body {
   text-transform: uppercase;
   line-height: 0.9;
   letter-spacing: -0.01em;
-  font-weight: 400;
+  font-weight: 700;
 }
 
 /* Small uppercase monospace label ("Fig. 01", counters, Role/Status). */
@@ -225,6 +240,9 @@ html.lenis body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+  }
   .marquee-track {
     animation: none;
   }
@@ -234,6 +252,15 @@ html.lenis body {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@keyframes ambient-shader {
+  from {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(2%, 2%, 0) scale(1.06);
   }
 }
 
@@ -248,8 +275,32 @@ html.lenis body {
   translate: 0 -0.07em;
   color: var(--color-accent);
 }
+
+/* Finder folders open on hover, keyboard focus, and while their preview is open. */
+.finder-paper {
+  transform: translateY(0) rotate(-3deg);
+  transition: transform 0.55s var(--ease-out-expo);
+}
+.finder-folder-front {
+  transform-origin: 50% 88%;
+  transition: transform 0.55s var(--ease-out-expo);
+}
+.finder-folder:hover .finder-paper,
+.finder-folder:focus-visible .finder-paper,
+.finder-folder[data-open="true"] .finder-paper {
+  transform: translateY(-17px) rotate(0deg);
+}
+.finder-folder:hover .finder-folder-front,
+.finder-folder:focus-visible .finder-folder-front,
+.finder-folder[data-open="true"] .finder-folder-front {
+  transform: perspective(280px) rotateX(-18deg) translateY(4px);
+}
 @media (prefers-reduced-motion: reduce) {
   .hero-letter {
+    transition: none;
+  }
+  .finder-paper,
+  .finder-folder-front {
     transition: none;
   }
 }

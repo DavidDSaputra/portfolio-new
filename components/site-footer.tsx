@@ -62,7 +62,7 @@ function Wordmark() {
 
 export default function SiteFooter() {
   return (
-    <footer className="relative overflow-x-clip bg-bg">
+    <footer className="relative overflow-x-clip">
       {/* Closing ticker — decorative echo of the contact statement. */}
       <div aria-hidden="true" className="border-y border-line py-[clamp(0.9rem,2.2vw,2rem)]">
         <Marquee
