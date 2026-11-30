@@ -5,7 +5,7 @@ import LocalTime from "@/components/ui/local-time";
 import Marquee from "@/components/ui/marquee";
 import { ArrowIcon } from "@/components/ui/pill-button";
 import { Reveal } from "@/components/ui/reveal";
-import { contact, contactCta, footer, nav, site } from "@/lib/content";
+import { contact, footer, nav, site } from "@/lib/content";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -32,11 +32,11 @@ function BackToTop() {
   );
 }
 
-/* Giant pastel wordmark cropped by the bottom page edge. */
+/* Giant single-tone wordmark cropped by the bottom page edge. */
 function Wordmark() {
   const reduced = useReducedMotion();
   const className =
-    "display block bg-linear-to-r from-pink via-peach to-lilac bg-clip-text text-[17.4vw] leading-[0.8] whitespace-nowrap text-transparent";
+    "display block text-[17.4vw] leading-[0.8] whitespace-nowrap text-pink";
 
   return (
     <div
@@ -62,7 +62,7 @@ function Wordmark() {
 
 export default function SiteFooter() {
   return (
-    <footer className="relative overflow-x-clip">
+    <footer id="contact" className="relative overflow-x-clip scroll-mt-24">
       {/* Closing ticker — decorative echo of the contact statement. */}
       <div aria-hidden="true" className="border-y border-line py-[clamp(0.9rem,2.2vw,2rem)]">
         <Marquee
@@ -106,7 +106,7 @@ export default function SiteFooter() {
 
           {/* Socials */}
           <Reveal delay={0.16} className="col-span-1 md:col-span-4 lg:col-span-2">
-            <p className="label-mono mb-5 text-ink-soft">{contactCta.kicker}</p>
+            <p className="label-mono mb-5 text-ink-soft">{footer.socialsLabel}</p>
             <ul className="flex flex-col items-start gap-2.5">
               {contact.socials.map((social) => (
                 <li key={social.href}>

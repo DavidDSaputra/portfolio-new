@@ -652,32 +652,8 @@ export const education = {
   ],
 };
 
-/** Contact-section channel built from contact.socials, so each URL and handle
-    has a single source of truth. */
-const social = (
-  label: (typeof contact.socials)[number]["label"],
-): { label: string; value: string; href: string } => {
-  const s = contact.socials.find((x) => x.label === label)!;
-  return { label: s.label, value: s.handle, href: s.href };
-};
-
-export const contactCta = {
-  fig: "Fig. 09",
-  figLabel: "Contact",
-  kicker: "Get in touch",
-  headingLines: ["Let's build", "something clean", "& useful."],
-  cta: { label: "Let's Talk", href: contact.whatsappHref },
-  availability: site.availability,
-  channels: [
-    { label: "Email", value: contact.email, href: contact.emailHref },
-    { label: "WhatsApp", value: contact.phone, href: contact.whatsappHref },
-    social("Instagram"),
-    social("LinkedIn"),
-    social("GitHub"),
-  ],
-};
-
 export const footer = {
+  socialsLabel: "Get in touch",
   copyright: "© 2026 David Saputra",
   credit: "Designed & built with care",
   location: site.location,

@@ -7,7 +7,6 @@ import SelectedWorks from "@/components/selected-works";
 import WorksArchive from "@/components/works-archive";
 import Experience from "@/components/experience";
 import SkillsEducation from "@/components/skills-education";
-import ContactCta from "@/components/contact-cta";
 import SiteFooter from "@/components/site-footer";
 
 export default function HomePage() {
@@ -23,7 +22,6 @@ export default function HomePage() {
         <WorksArchive />
         <Experience />
         <SkillsEducation />
-        <ContactCta />
       </main>
       <SiteFooter />
     </>
