@@ -13,14 +13,14 @@ export const site = {
   firstName: "David",
   lastName: "Saputra",
   initials: "DS",
-  url: "https://davidsaputra.my.id/",
+  url: "https://davsptr.web.id/",
   title: "David Saputra | Frontend Developer, Vibe Coder & Prompt Engineer",
   siteName: "David Saputra Portfolio",
   description:
     "David Saputra — Frontend developer, vibe coder & prompt engineer from Tangerang, Indonesia. Clean, purposeful web experiences: company profiles, product sites and internal systems.",
   ogDescription:
     "Clean, purposeful web experiences — company profiles, product sites and internal systems. Based in Tangerang, Indonesia.",
-  ogImage: "https://davidsaputra.my.id/src/png/nav-avatar.png",
+  ogImage: "https://davsptr.web.id/src/png/nav-avatar.png",
   ogImageAlt: "David Saputra portfolio preview",
   twitter: "@David_Saputra07",
   location: "Tangerang, Indonesia",
@@ -44,7 +44,7 @@ export const contact = {
   emailHref: "mailto:davidsaputra2704@gmail.com",
   phone: "+62 895-0463-1048",
   whatsappHref: "https://wa.me/6289504631048",
-  website: "davidsaputra.my.id",
+  website: "davsptr.web.id",
   socials: [
     { label: "GitHub", href: "https://github.com/DavidDSaputra", handle: "@DavidDSaputra" },
     {
