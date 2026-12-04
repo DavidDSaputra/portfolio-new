@@ -219,6 +219,17 @@ const projectSeeds: ProjectSeed[] = [
     featured: true,
   },
   {
+    name: "automy.system",
+    title: "AutoMY — Instagram Content Scheduler",
+    tag: "SaaS · Automation",
+    categories: ["system"],
+    href: "https://automy.web.id/",
+    file: "automy",
+    desc: "One dashboard for Facebook Pages and Instagram — schedule photo, carousel and Reels posts on a calendar, auto-reply to comments by keyword, send automatic DMs to commenters and hide spam.",
+    role: ROLE_BUILD,
+    featured: true,
+  },
+  {
     name: "jarwinn-plts.website",
     title: "Jarwinn.com — PLTS & Energy Storage",
     tag: "Web · Content",
